@@ -113,10 +113,12 @@ fn cmd_list(server: &str) -> Result<()> {
 
 fn cmd_call(tool: &str, args: &str) -> Result<()> {
     let output = run_mcpproxy(&[
-        "call", "tool-read",
+        "call",
+        "tool-read",
         &format!("--tool-name={tool}"),
         &format!("--json_args={args}"),
-        "-o", "json",
+        "-o",
+        "json",
     ])?;
     println!("{}", parse_response(&output));
     Ok(())
