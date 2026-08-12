@@ -2,6 +2,14 @@
 
 All notable changes to `mcp` are documented in this file.
 
+## v0.1.1 - 2026-08-12
+
+### Changed
+
+- publishes producer-locked native Nix packages to the public flowerornament
+  Cachix cache and proves substitution before a release can be tagged
+- exposes a default flake app and standalone cache-aware Nix installation
+
 ## v0.1.0 - 2026-05-29
 
 Initial tagged release.

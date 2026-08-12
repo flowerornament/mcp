@@ -43,7 +43,21 @@ Use the latest stable Rust edition. When adding dependencies, use `cargo add <cr
 
 ### Nix
 
-Installed as a flake input in `~/.nix-config`. To update after changes:
+The producer's committed `flake.lock` defines the cached package identity.
+Install the latest cache-ready release with:
+
+```bash
+nix run github:flowerornament/mcp/release
+nix profile add github:flowerornament/mcp/release
+```
+
+The flake advertises the public `flowerornament.cachix.org` cache. Nix may ask
+you to approve that configuration on first use; `cachix use flowerornament`
+configures it persistently. Source builds remain available when the cache is
+unavailable.
+
+Installed as a flake input in `~/.nix-config`. To update after a cache-ready
+release:
 
 ```bash
 cd ~/.nix-config
@@ -80,6 +94,10 @@ git ls-remote origin refs/heads/release 'refs/tags/v0.2.0^{}'
 `just release-verify` intentionally requires a clean worktree. Commit the release-prep changes before running it so the Nix build sees the same git-tracked source that will be tagged.
 
 `just release-verify` checks version alignment across `Cargo.toml`, `Cargo.lock`, and `flake.nix`; CHANGELOG readiness with no `TODO`/`TBD` placeholders; then runs `just check`, `just build`, `nix build .`, `nix run . -- --help`, and `./target/release/mcp --help`.
+
+After pushing the release commit, wait for the Nix Cache workflow and run
+`just cache-verify`. `just release-tag` repeats that cache gate before creating
+the tag or moving `origin/release`.
 
 `just release-tag` creates and pushes `vX.Y.Z`, then publishes `origin/release` at the same commit. It prompts before running because this is the public release step; use `just --yes release-tag X.Y.Z` only for explicit automation. The final `git ls-remote` check should show matching object IDs for `refs/heads/release` and the peeled tag.
 
