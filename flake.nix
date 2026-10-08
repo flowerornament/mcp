@@ -18,7 +18,10 @@
         default = pkgs.rustPlatform.buildRustPackage {
           pname = "mcp";
           version = "0.1.1";
-          src = ./.;
+          src = pkgs.lib.fileset.toSource {
+            root = ./.;
+            fileset = pkgs.lib.fileset.unions [ ./Cargo.toml ./Cargo.lock ./src ];
+          };
           cargoLock.lockFile = ./Cargo.lock;
           meta = {
             description = "LLM-friendly wrapper for mcpproxy";
